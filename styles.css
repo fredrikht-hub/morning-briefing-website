@@ -1,0 +1,232 @@
+/* ===========================================================
+   Morgenbriefing — design system
+   Prinsipp: presisjon og kontroll, ikke "koselig nyhetsapp".
+   Kun to nøytrale (hvit/nesten-sort) + én aksent (rød).
+   =========================================================== */
+
+:root {
+  --bg: #FFFFFF;
+  --fg: #0A0A0A;
+  --fg-muted: #5C5C5C;
+  --accent: #C41E3A;
+  --divider: rgba(10, 10, 10, 0.14);
+  --divider-heavy: rgba(10, 10, 10, 0.28);
+
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 20px 64px;
+}
+
+/* --- Header / date --- */
+
+.page-date {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin: 0 0 28px;
+}
+
+/* --- Section heading (DAGENS FOKUS + category names) --- */
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--divider-heavy);
+  cursor: default;
+}
+
+.section-heading .count {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+/* Collapsible category headings (used for VILLKORT, and as a button) */
+.section-heading.is-toggle {
+  cursor: pointer;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  width: 100%;
+  text-align: left;
+  color: var(--fg);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.section-heading .chevron {
+  color: var(--fg-muted);
+  font-size: 12px;
+  margin-left: 8px;
+  transition: transform 0.15s ease;
+}
+
+.section-heading.is-open .chevron {
+  transform: rotate(90deg);
+}
+
+/* --- Story list --- */
+
+.story-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.story {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-top: 1px solid var(--divider);
+}
+
+.story:first-child {
+  border-top: none;
+}
+
+.story-inner {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+}
+
+.story-number {
+  flex: 0 0 auto;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--accent);
+  line-height: 1.3;
+  min-width: 30px;
+}
+
+.story-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.story-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.36;
+  color: var(--fg);
+  margin: 0 0 8px;
+  overflow-wrap: break-word;
+}
+
+.story-en {
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.story-meta {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+/* Category story rows (no number) get a bit less left padding pressure */
+.story--plain .story-inner {
+  padding-left: 0;
+}
+
+/* --- "Vis alle" button --- */
+
+.show-more {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 14px 0;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--divider);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.show-more:active {
+  opacity: 0.55;
+}
+
+/* --- Category section wrapper --- */
+
+.category {
+  margin: 0;
+}
+
+.category-body {
+  overflow: hidden;
+}
+
+.category-body[hidden] {
+  display: none;
+}
+
+/* --- Status states (loading / error) --- */
+
+.status {
+  padding: 40px 0;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.status.is-error {
+  color: var(--fg);
+}
+
+[hidden] {
+  display: none !important;
+}
